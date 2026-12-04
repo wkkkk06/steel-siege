@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b10">
+  <title>钢铁防线 · Steel Siege — HTML5 坦克大战</title>
+  <meta name="description" content="无需安装，打开即玩。驾驶战车穿越废墟，击退敌军装甲集群，守住最后的基地。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M9 30h30l5 8H4l5-8Z" fill="currentColor" opacity=".16"/>
+            <rect x="8" y="22" width="32" height="12" rx="4" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M19 22v-6a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5v6" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M26 11V5h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M13 28h5M30 28h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="26" cy="15.5" r="1.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="kicker">STEEL SIEGE // ARCADE</span>
+          <span class="brand-title">钢铁防线</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="soundBtn" class="ghost-btn" type="button" aria-pressed="true" aria-label="切换音效">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="soundLabel">音效开</span>
+        </button>
+        <button id="pauseBtn" class="ghost-btn" type="button" disabled>
+          暂停 <kbd>P</kbd>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="战况">
+      <div class="stat">
+        <span class="stat-label">SCORE / 得分</span>
+        <strong class="stat-value" id="scoreEl">000000</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">BEST / 最高分</span>
+        <strong class="stat-value" id="highScoreEl">000000</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">WAVE / 关卡</span>
+        <strong class="stat-value accent" id="waveEl">01 / 03</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">LIVES / 生命</span>
+        <strong class="stat-value" id="livesEl">× 3</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">FIREPOWER / 火力</span>
+        <strong class="stat-value power" id="powerEl">☆☆☆</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">ENEMIES / 敌军</span>
+        <strong class="stat-value" id="enemiesEl">12</strong>
+      </div>
+    </section>
+
+    <section class="stage" id="stage">
+      <canvas id="game" width="960" height="640" aria-label="坦克大战游戏区域">
+        你的浏览器不支持 Canvas，请更换现代浏览器来游玩。
+      </canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-label="游戏菜单" tabindex="-1"></div>
+    </section>
+
+    <div class="touchbar" id="touchbar" aria-label="触摸控制">
+      <div class="dpad">
+        <button class="touch-key" type="button" data-dir="0" aria-label="向上移动">▲</button>
+        <button class="touch-key" type="button" data-dir="3" aria-label="向左移动">◀</button>
+        <button class="touch-key" type="button" data-dir="2" aria-label="向下移动">▼</button>
+        <button class="touch-key" type="button" data-dir="1" aria-label="向右移动">▶</button>
+      </div>
+      <button id="fireBtn" class="fire-btn" type="button" aria-label="开火">
+        <span>开火</span>
+        <small>FIRE</small>
+      </button>
+    </div>
+
+    <footer class="hintbar">
+      <span class="hint-key"><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</span>
+      <span class="hint-key"><kbd>SPACE</kbd> 开火</span>
+      <span class="hint-key"><kbd>P</kbd> 暂停</span>
+      <span class="hint-key"><kbd>M</kbd> 音效</span>
+      <span class="hint-note">守住基地 · 消灭全部敌军</span>
+      <span class="touch-hint">触屏方向键移动 · 开火键射击 · 守住基地</span>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript">需要启用 JavaScript 才能运行《钢铁防线》。</p>
+  </noscript>
+
+  <script src="game.js"></script>
+</body>
+</html>
